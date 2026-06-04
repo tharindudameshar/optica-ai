@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mplconfig/
+data/models/
+reports/
+exports/
+*.egg-info/
+dist/
+build/
+.DS_Store

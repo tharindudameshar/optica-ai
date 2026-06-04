@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Optica AI Studio</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Optica AI Studio</h1>
+    <p>Ray-traced metrics from Optiland · AI copilot &amp; surrogate exploration</p>
+  </header>
+  <main>
+    <section class="panel">
+      <h2>Design spec</h2>
+      <label>Catalog lens</label>
+      <select id="catalog"></select>
+      <label>Natural language (copilot)</label>
+      <textarea id="nl-spec" rows="3" placeholder="50mm f/5 visible cooke style lens"></textarea>
+      <div class="actions">
+        <button id="btn-trace">Trace</button>
+        <button id="btn-optimize">Optimize</button>
+        <button id="btn-copilot">Copilot</button>
+        <button id="btn-explore">Explore</button>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Layout</h2>
+      <img id="layout-img" alt="Lens layout" />
+    </section>
+    <section class="panel wide">
+      <h2>Merit dashboard</h2>
+      <pre id="metrics"></pre>
+    </section>
+    <section class="panel wide">
+      <h2>Copilot / explore output</h2>
+      <pre id="output"></pre>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
