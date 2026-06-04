@@ -1,0 +1,56 @@
+# Golden lens regression baselines (Optiland 0.6, 8-ray RMS on-axis).
+# Tolerances are relative unless noted.
+schema_version: "1.0"
+engine: optiland
+tolerances:
+  efl_relative: 0.02
+  f_number_relative: 0.05
+  rms_spot_relative: 0.15
+  rms_spot_absolute_floor_mm: 1.0e-6
+
+lenses:
+  cooke_triplet:
+    efl_mm: 49.999783071431914
+    f_number: 4.999978307143191
+    rms_spot_on_axis_mm: 0.004246952655252411
+    wavelength_um: 0.55
+  cemented_achromat:
+    efl_mm: 20.0059952749227
+    f_number: 6.0
+    rms_spot_on_axis_mm: 0.00027808614020259414
+    wavelength_um: 0.5875618
+  tessar:
+    efl_mm: 3.9977777470211935
+    f_number: 4.5
+    rms_spot_on_axis_mm: 0.0005105872950670348
+    wavelength_um: 0.5875618
+  double_gauss:
+    efl_mm: 100.00374787083724
+    f_number: 5.0
+    rms_spot_on_axis_mm: 0.010733282173536472
+    wavelength_um: 0.5876
+  petzval:
+    efl_mm: 50.584531734543596
+    f_number: 1.4
+    rms_spot_on_axis_mm: 0.08612438137569245
+    wavelength_um: 0.5875618
+  telescope_doublet:
+    efl_mm: 48.01075268520557
+    f_number: 8.0
+    rms_spot_on_axis_mm: 0.00026388469176643465
+    wavelength_um: 0.5876
+  singlet_stop_surf2:
+    efl_mm: 101.50182594885518
+    f_number: 4.060073037954208
+    rms_spot_on_axis_mm: 0.1375054796845038
+    wavelength_um: 0.5875618
+  edmund_49_847:
+    efl_mm: 25.397595913429043
+    f_number: 0.9999053509224033
+    rms_spot_on_axis_mm: 1.6918890478727746
+    wavelength_um: 0.5875618
+  eyepiece_erfle:
+    efl_mm: 79.68780891169398
+    f_number: 19.921952227923494
+    rms_spot_on_axis_mm: 0.007498532964018082
+    wavelength_um: 0.5876

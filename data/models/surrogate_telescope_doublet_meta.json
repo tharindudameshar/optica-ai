@@ -1,0 +1,6 @@
+{
+  "catalog_id": "telescope_doublet",
+  "n_samples": 60,
+  "test_r2": 0.9977691738395521,
+  "path": "data/models/surrogate_telescope_doublet.joblib"
+}

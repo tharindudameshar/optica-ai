@@ -1,0 +1,2 @@
+[console_scripts]
+optica = optica_cli.main:app

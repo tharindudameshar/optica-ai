@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optica-ai"
+version = "0.1.0"
+description = "AI-assisted optical simulation and design on Optiland + Prysm"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "optiland>=0.5.0",
+    "prysm>=0.21",
+    "setuptools>=68,<81",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "pydantic>=2.5",
+    "typer>=0.12",
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "httpx>=0.27",
+    "python-multipart>=0.0.9",
+    "scikit-learn>=1.4",
+    "joblib>=1.3",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+optica = "optica_cli.main:app"
+
+[tool.setuptools]
+packages = [
+    "optical_core",
+    "adapters",
+    "adapters.optiland",
+    "adapters.prysm",
+    "ml",
+    "optica_cli",
+    "apps",
+    "apps.studio",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: marks slow optical simulations"]

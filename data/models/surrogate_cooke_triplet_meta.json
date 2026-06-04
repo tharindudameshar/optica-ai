@@ -1,0 +1,6 @@
+{
+  "catalog_id": "cooke_triplet",
+  "n_samples": 25,
+  "test_r2": 0.9599098688323016,
+  "path": "data/models/surrogate_cooke_triplet.joblib"
+}
