@@ -134,5 +134,22 @@ def studio_cmd(host: str = "0.0.0.0", port: int = 8765):
     uvicorn.run("apps.studio.api:app", host=host, port=port, reload=False)
 
 
+@app.command("app")
+def app_cmd(
+    build: bool = typer.Option(True, "--build/--no-build", help="Rebuild the copyable .app"),
+    open_app: bool = typer.Option(True, "--open/--no-open", help="Open the .app after building"),
+):
+    """Build a copyable macOS OpticaStudio.app (PyInstaller, like OpticMask)."""
+    import subprocess
+
+    root = Path(__file__).resolve().parents[1]
+    script = root / "apps" / "desktop" / "build_mac.sh"
+    app_path = root / "dist" / "OpticaStudio.app"
+    if build:
+        subprocess.run(["bash", str(script)], check=True)
+    if open_app:
+        subprocess.run(["open", str(app_path)], check=True)
+
+
 if __name__ == "__main__":
     app()

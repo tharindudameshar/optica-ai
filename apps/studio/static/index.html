@@ -3,41 +3,81 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Optica AI Studio</title>
+  <title>Optica Studio</title>
   <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
-  <header>
-    <h1>Optica AI Studio</h1>
-    <p>Ray-traced metrics from Optiland · AI copilot &amp; surrogate exploration</p>
-  </header>
-  <main>
-    <section class="panel">
-      <h2>Design spec</h2>
+  <nav class="menubar">
+    <span class="brand">Optica Studio</span>
+    <div class="menu-group">
+      <span class="menu-label">File</span>
+      <button id="menu-open">Open catalog…</button>
+      <label class="file-btn">Import .zmx<input type="file" id="zmx-file" accept=".zmx" hidden /></label>
+      <button id="menu-save-json">Export JSON</button>
+    </div>
+    <div class="menu-group">
+      <span class="menu-label">Analyze</span>
+      <button data-plot="layout" class="plot-tab active">Layout</button>
+      <button data-plot="spot" class="plot-tab">Spot</button>
+      <button data-plot="ray_fan" class="plot-tab">Ray fan</button>
+      <button data-plot="mtf" class="plot-tab">FFT MTF</button>
+      <button data-plot="psf_2d" class="plot-tab">PSF 2D</button>
+      <button data-plot="psf_3d" class="plot-tab">PSF 3D</button>
+      <button data-plot="field_curvature" class="plot-tab">Field curv.</button>
+      <button data-plot="distortion" class="plot-tab">Distortion</button>
+    </div>
+    <div class="menu-group">
+      <span class="menu-label">Optimize</span>
+      <button id="btn-update">Update</button>
+      <button id="btn-optimize" class="primary">Optimize</button>
+    </div>
+  </nav>
+
+  <div class="workspace">
+    <aside class="lde panel">
+      <h2>Lens Data Editor</h2>
+      <p class="lde-hint">Edit radius/thickness, press Enter or click away to apply.</p>
+      <div class="sys-line" id="sys-summary">—</div>
+      <div class="table-wrap">
+        <table id="lde-table">
+          <thead>
+            <tr>
+              <th>Surf</th><th>Type</th><th>Radius</th><th>Thickness</th><th>Material</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <h3>Fields / System</h3>
       <label>Catalog lens</label>
       <select id="catalog"></select>
-      <label>Natural language (copilot)</label>
-      <textarea id="nl-spec" rows="3" placeholder="50mm f/5 visible cooke style lens"></textarea>
-      <div class="actions">
-        <button id="btn-trace">Trace</button>
-        <button id="btn-optimize">Optimize</button>
-        <button id="btn-copilot">Copilot</button>
-        <button id="btn-explore">Explore</button>
+      <button id="btn-open-catalog" class="small">Load</button>
+    </aside>
+
+    <section class="editor panel">
+      <div class="plot-toolbar">
+        <span id="plot-title">2D Layout</span>
+        <label class="field-pick">Field Hy <input type="number" id="field-hy" value="0" min="0" max="1" step="0.1" title="Normalized field (0=on-axis, 1=full field)" /></label>
+        <span class="hint">PSF/MTF use field above</span>
+      </div>
+      <div class="plot-frame">
+        <img id="plot-img" alt="Analysis plot" />
+        <div id="plot-loading" class="loading hidden">Tracing…</div>
       </div>
     </section>
-    <section class="panel">
-      <h2>Layout</h2>
-      <img id="layout-img" alt="Lens layout" />
-    </section>
-    <section class="panel wide">
-      <h2>Merit dashboard</h2>
-      <pre id="metrics"></pre>
-    </section>
-    <section class="panel wide">
-      <h2>Copilot / explore output</h2>
+
+    <aside class="inspector panel">
+      <h2>Merit Function / MC</h2>
+      <pre id="merit"></pre>
+      <h2>Copilot</h2>
+      <textarea id="nl-spec" rows="2" placeholder="50mm f/5 Cooke visible"></textarea>
+      <button id="btn-copilot" class="small">Run copilot</button>
+      <h2>Output</h2>
       <pre id="output"></pre>
-    </section>
-  </main>
+    </aside>
+  </div>
+
+  <footer class="status" id="status">Ready</footer>
   <script src="/static/app.js"></script>
 </body>
 </html>

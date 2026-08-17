@@ -2,6 +2,8 @@
 
 AI-assisted optical simulation and design built on [Optiland](https://github.com/optiland/optiland) (ray tracing, optimization) and [Prysm](https://prysm.readthedocs.io/) (PSF/MTF). Ray tracing is the source of truth; ML layers rank candidates and parse natural-language specs.
 
+**Optica Studio** (v0.2) provides a Zemax OpticStudio–inspired workspace: Lens Data Editor, layout/spot/ray fan/MTF/distortion plots, merit function panel, optimize, and `.zmx` import. Full commercial parity (tolerancing UI, CAD, NSCE, etc.) remains on the roadmap — see `validation/compatibility_matrix.md`.
+
 ## Quick start
 
 ```bash
@@ -28,9 +30,13 @@ optica explore cooke_triplet --top-k 3
 # Copilot from natural language
 optica copilot "50mm f/5 cooke style visible lens"
 
-# Web studio
+# Web studio (Zemax-style UI: LDE + Layout/Spot/MTF + Optimize)
 optica studio --port 8765
-# Then open http://localhost:8765 in your browser (run the command without a trailing comment)
+# Open http://localhost:8765 — use File → Import .zmx or load a catalog lens
+
+# macOS copyable .app (OpticMask-style — drag to Desktop or Applications)
+./apps/desktop/build_mac.sh
+open dist/OpticaStudio.app
 ```
 
 ## Layout
@@ -40,7 +46,9 @@ optica studio --port 8765
 - `adapters/prysm/` — PSF/MTF from traced wavefront
 - `ml/` — surrogate model, design exploration, copilot
 - `optica_cli/` — CLI entry point
-- `apps/studio/` — FastAPI + minimal web UI
+- `apps/studio/` — FastAPI + web UI
+- `apps/desktop/` — macOS `.app` launcher
+- `scripts/build_macos_app.sh` — builds `Optica Studio.app`
 - `validation/` — golden lens baselines and compatibility matrix
 - `tests/` — regression and integration tests
 

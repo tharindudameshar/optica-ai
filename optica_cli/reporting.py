@@ -50,11 +50,8 @@ def generate_report(
     )
 
     try:
-        fig = plt.figure(figsize=(8, 5))
-        lens.draw()
-        plt.title(f"{catalog_id} — layout")
-        plt.tight_layout()
-        fig.savefig(out / "layout.png", dpi=120)
+        fig, _ax = lens.draw(figsize=(10, 4), title=f"{catalog_id} — layout")
+        fig.savefig(out / "layout.png", dpi=120, bbox_inches="tight")
         plt.close(fig)
     except Exception:
         pass

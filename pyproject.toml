@@ -42,6 +42,7 @@ packages = [
     "optica_cli",
     "apps",
     "apps.studio",
+    "apps.desktop",
 ]
 
 [tool.pytest.ini_options]

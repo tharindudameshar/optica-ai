@@ -9,4 +9,7 @@ exports/
 *.egg-info/
 dist/
 build/
+*.app
+apps/desktop/AppIcon.icns
+apps/desktop/__pycache__/
 .DS_Store

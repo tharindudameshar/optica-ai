@@ -15,14 +15,20 @@ Analysis engine: **Prysm** (PSF/MTF from OPD)
 
 ## Feature matrix vs Zemax OpticStudio
 
-| Capability | Optiland | Optica AI v0.1 | Zemax parity |
-|------------|----------|----------------|--------------|
+| Capability | Optiland | Optica AI v0.2 Studio | Zemax parity |
+|------------|----------|----------------------|--------------|
 | Sequential ray trace | Yes | Supported | Partial |
+| 2D Layout editor view | Yes | Supported (studio) | Partial |
+| Lens Data Editor (surface table) | Yes | Supported (read-only) | Partial |
 | Spot diagram / RMS spot | Yes | Supported | Partial |
+| Ray fan | Yes | Supported (studio) | Partial |
+| FFT MTF vs field | Yes | Supported (studio) | Partial |
+| FFT PSF 2D / 3D | Yes | Supported (studio) | Partial |
+| Field curvature / distortion | Yes | Supported (studio) | Partial |
 | Paraxial data (EFL, F/#) | Yes | Supported | Partial |
 | Merit function optimization | Yes | Supported | Partial |
 | Native .opld / JSON I/O | Yes | Supported | N/A |
-| Zemax .zmx import | Yes (Optiland) | Planned | Planned |
+| Zemax .zmx import | Yes (Optiland) | Supported (studio upload) | Partial |
 | Tolerancing / Monte Carlo | Yes (Optiland) | Planned | Planned |
 | Coatings / polarization | Yes | Partial | Planned |
 | Non-sequential stray light | Partial | N/A | N/A |

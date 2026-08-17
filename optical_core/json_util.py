@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 from datetime import date, datetime
 from enum import Enum
 from typing import Any
@@ -11,6 +12,10 @@ from uuid import UUID
 
 def json_safe(obj: Any) -> Any:
     """Recursively convert values to JSON-serializable types."""
+    if isinstance(obj, float):
+        if math.isnan(obj) or math.isinf(obj):
+            return None
+        return obj
     if isinstance(obj, dict):
         return {k: json_safe(v) for k, v in obj.items()}
     if isinstance(obj, (list, tuple)):

@@ -1,0 +1,6 @@
+pywebview>=5.0
+pyinstaller>=6.0
+pyobjc-core>=10.0; sys_platform == "darwin"
+pyobjc-framework-Cocoa>=10.0; sys_platform == "darwin"
+pyobjc-framework-WebKit>=10.0; sys_platform == "darwin"
+pyobjc-framework-Security>=10.0; sys_platform == "darwin"
